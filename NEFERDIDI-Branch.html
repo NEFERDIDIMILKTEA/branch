@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEFERDIDI · Maadi Pick Up</title>
+<title>NEFERDIDI · Pick Up Desk</title>
 <style>
 *{box-sizing:border-box}body{background:#fff7ed;color:#331e18;margin:0;font:16px/1.65 Tahoma,Arial,sans-serif}main,header>div{width:min(1100px,92%);margin:auto}
 header{background:#2d1c17;color:white;padding:16px 0;border-top:5px solid #f47721}header b{font:bold 22px Arial;letter-spacing:1.5px;color:#ffad62}
@@ -14,17 +14,23 @@ article{margin:0;display:flex;flex-direction:column;gap:9px;border-top:5px solid
 .tag{font-size:14px;padding:4px 12px;background:#ffe8cc;border-radius:25px;font-weight:bold}article.s3{border-color:#19916b}.s3 .tag{background:#c8fae2}.s4,.s5{border-color:#cfbbab}
 .item{border-block:1px solid #fae8d9;padding:10px 0;font-size:15px}nav{justify-content:start}nav button{font-size:14px;background:white}
 .empty{text-align:center;padding:46px 10px;background:#ffecd8;border-radius:18px}#tools{margin-top:12px}
+#login{display:grid;grid-template-columns:1fr 1.3fr auto;align-items:end;gap:12px;margin:20px 0}
+#login select,#login input{border:1px solid #e7cbb9;background:#fffbf6;font:inherit;padding:10px;border-radius:12px;width:100%;min-width:0}
+#login label{min-width:0;font-weight:bold}#login[hidden],#logout[hidden]{display:none}
+@media(max-width:670px){#login{grid-template-columns:1fr}}
 </style>
-<header><div class="row"><b>NEFERDIDI</b><span>المعادي &nbsp; / &nbsp; استلام من الفرع · تجربة</span></div></header>
+<header><div class="row"><b>NEFERDIDI</b><span><bdi id="locationName"></bdi> ·  استلام من الفرع · تجربة</span></div></header>
 <main><section><div class="row"><h1>طلبات الاستلام</h1><button id="sound">تفعيل الصوت</button></div>
-<p id="msg" role="status">جاري الاتصال…</p>
-<div class="row" id="tools"><div><small>اكتب كود الربط ده في سلة العميل</small><div dir="ltr" id="code">···· ···· ····</div></div>
-<div><button id="copy" class="alt">نسخ الكود</button> <button id="renew" class="alt">جلسة جديدة</button></div></div>
-<small>الجلسة ٢٤ ساعة من وقت إنشائها. سيب الشاشة مفتوحة عشان يوصلك التنبيه. الطلبات للتجربة فقط.</small>
+<p id="msg" role="status">فعّل شاشة الفرع مرة واحدة على الجهاز ده.</p>
+<form id="login"><label>الفرع<select id="location" required><option value="">اختار الفرع</option><option value="01">01 · City Stars</option><option value="02">02 · Maadi</option><option value="03">03 · The Egyptian Museum</option><option value="04">04 · Neferdidi Fuel Up</option><option value="05">05 · 10th of Ramadan</option><option value="06">06 · Ismailia 3</option><option value="07">07 · Park Mall</option><option value="08">08 · Nasr City – 8th District</option><option value="09">09 · Citadel</option><option value="10">10 · 7th District</option><option value="11">11 · Child’s Park</option><option value="12">12 · Obour – Golf City Mall</option><option value="13">13 · Downtown</option></select></label>
+<label>مفتاح الموظف الخاص بالفرع<input type="password" id="staff" required autocomplete="off" dir="ltr" placeholder="staff_key"></label>
+<button type="submit">فتح الطلبات</button></form>
+<button id="logout" class="alt" hidden>تسجيل الخروج وتغيير الفرع</button>
+<small>الطلبات للتجربة فقط. سيب الشاشة مفتوحة وفعّل الصوت. مفتاح الفرع خاص بالموظفين على الجهاز ده فقط.</small>
 </section>
 <nav id="filters"></nav><div id="grid"></div></main>
 <script>
-const endpoint='https://zjntojrlamerobbcfpoa.supabase.co/rest/v1/rpc/nfd_pickup_test', pub='sb_publishable_lMtY9xDEiXcSflLhiXUWog_r2KyMkSH';
+const endpoint='https://zjntojrlamerobbcfpoa.supabase.co/rest/v1/rpc/nfd_direct_pickup', pub='sb_publishable_lMtY9xDEiXcSflLhiXUWog_r2KyMkSH';
 function uid(){let b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;return Array.from(b,(x,i)=>([4,6,8,10].includes(i)?'-':'')+x.toString(16).padStart(2,'0')).join('')}
 async function rpc(args){
  const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),12000);
@@ -35,7 +41,7 @@ async function rpc(args){
 const menu=[{"name": "Pomegranate Lemon Tea", "prices": [{"size": "L", "price": 140}]}, {"name": "Pomegranate Slush", "prices": [{"size": "M", "price": 160}]}, {"name": "Mango Coconut Fresh", "prices": [{"size": "L", "price": 170}]}, {"name": "Cream Taro Coconut Milk", "prices": [{"size": "M", "price": 160}]}, {"name": "Mango Coconut", "prices": [{"size": "L", "price": 170}]}, {"name": "Mixed Grapefruit", "prices": [{"size": "L", "price": 170}]}, {"name": "Mango Passion Fruit", "prices": [{"size": "L", "price": 140}]}, {"name": "Strawberry Fruit Tea", "prices": [{"size": "L", "price": 150}]}, {"name": "Strawberry Milk Shake", "prices": [{"size": "L", "price": 150}]}, {"name": "Lemon Green Tea", "prices": [{"size": "L", "price": 120}]}, {"name": "Cream Lemon Slush", "prices": [{"size": "M", "price": 160}]}, {"name": "Cantaloupe Slush", "prices": [{"size": "M", "price": 160}]}, {"name": "Cream Strawberry Slush", "prices": [{"size": "M", "price": 160}]}, {"name": "Coffee Slush", "prices": [{"size": "M", "price": 160}]}, {"name": "Pistachio Spanish Latte", "prices": [{"size": "L", "price": 170}]}, {"name": "Mango Pistachio", "prices": [{"size": "L", "price": 170}]}, {"name": "Pistachio Peach Milk Tea", "prices": [{"size": "L", "price": 160}]}, {"name": "Pistachio Jasmine Milk Tea", "prices": [{"size": "L", "price": 160}]}, {"name": "Pistachio Peach Tea", "prices": [{"size": "L", "price": 130}]}, {"name": "Pistachio Jasmine Tea", "prices": [{"size": "L", "price": 130}]}, {"name": "Strawberry Pistachio", "prices": [{"size": "L", "price": 170}, {"size": "M", "price": 150}]}, {"name": "Coffee Pistachio", "prices": [{"size": "M", "price": 120}]}, {"name": "Cocoa Pistachio", "prices": [{"size": "M", "price": 160}]}, {"name": "Spanish Latte", "prices": [{"size": "L", "price": 150}, {"size": "M", "price": 120}]}, {"name": "Creamy Coffee", "prices": [{"size": "M", "price": 120}]}, {"name": "Creamy Cocoa", "prices": [{"size": "M", "price": 160}]}, {"name": "Brown Sugar Milk Tea", "prices": [{"size": "L", "price": 140}, {"size": "M", "price": 120}]}, {"name": "Brown Sugar Pudding Milk Tea", "prices": [{"size": "L", "price": 160}, {"size": "M", "price": 140}]}, {"name": "Cream Peach Tea", "prices": [{"size": "L", "price": 130}]}, {"name": "Cream Jasmine Tea", "prices": [{"size": "L", "price": 130}]}, {"name": "Peach Milk Tea", "prices": [{"size": "L", "price": 140}]}, {"name": "Jasmine Milk Tea", "prices": [{"size": "L", "price": 140}]}, {"name": "Spanish Latte", "prices": [{"size": "M", "price": 150}]}, {"name": "Spanish Latte Cream", "prices": [{"size": "M", "price": 170}]}, {"name": "Spanish Latte Pistachio", "prices": [{"size": "M", "price": 180}]}, {"name": "Coffee Cream", "prices": [{"size": "M", "price": 160}]}, {"name": "Coffee Pistachio", "prices": [{"size": "M", "price": 170}]}, {"name": "Brown Sugar Milk Tea", "prices": [{"size": "M", "price": 150}]}, {"name": "Brown Sugar Pudding Milk Tea", "prices": [{"size": "M", "price": 170}]}, {"name": "Peach Milk Tea", "prices": [{"size": "M", "price": 140}]}, {"name": "Jasmine Milk Tea", "prices": [{"size": "M", "price": 140}]}, {"name": "Cocoa Cream", "prices": [{"size": "M", "price": 170}]}, {"name": "Cocoa Pistachio", "prices": [{"size": "M", "price": 180}]}, {"name": "Cream Taro Coconut Milk", "prices": [{"size": "M", "price": 170}]}, {"name": "Pistachio Peach Milk Tea", "prices": [{"size": "M", "price": 170}]}, {"name": "Pistachio Jasmine Milk Tea", "prices": [{"size": "M", "price": 170}]}, {"name": "Cream Peach Milk Tea", "prices": [{"size": "M", "price": 160}]}, {"name": "Cream Jasmine Milk Tea", "prices": [{"size": "M", "price": 160}]}, {"name": "Cream Strawberry Ceylon Tea", "prices": [{"size": "M", "price": 160}]}, {"name": "Taro Pistachio", "prices": [{"size": "M", "price": 180}]}, {"name": "Hot Mandarin Ceylon Tea", "prices": [{"size": "M", "price": 120}]}, {"name": "Orange Black Tea", "prices": [{"size": "L", "price": 120}]}, {"name": "Lemon Black Tea", "prices": [{"size": "L", "price": 100}]}, {"name": "Super Duo Ice Cream", "prices": [{"size": "Cup", "price": 130}]}, {"name": "Chocolate Ice Cream", "prices": [{"size": "Cup", "price": 130}]}, {"name": "Milk Ice Cream", "prices": [{"size": "Cup", "price": 120}]}, {"name": "Jelly Boba", "prices": [{"size": "", "price": 20}]}, {"name": "Popping Boba", "prices": [{"size": "", "price": 20}]}, {"name": "Coconut Boba", "prices": [{"size": "", "price": 20}]}, {"name": "Sago", "prices": [{"size": "", "price": 20}]}, {"name": "Pistachio Foam", "prices": [{"size": "", "price": 20}]}, {"name": "Cream Foam", "prices": [{"size": "", "price": 20}]}, {"name": "Pudding", "prices": [{"size": "", "price": 20}]}, {"name": "Boba", "prices": [{"size": "", "price": 20}]}];
 const $=id=>document.getElementById(id),states=['جديد','تم القبول','قيد التحضير','جاهز للاستلام','تم الاستلام','مرفوض'],actions=['قبول الطلب','بدء التحضير','جاهز للاستلام','تأكيد الاستلام'];
 let session,rows=[],tab=0,connected=false,known=new Set(),audio,enabled=false,busy=false;
-const cache='nfd.maadi.station.v2';
+const locations=["City Stars", "Maadi", "The Egyptian Museum", "Neferdidi Fuel Up", "10th of Ramadan", "Ismailia 3", "Park Mall", "Nasr City – 8th District", "Citadel", "7th District", "Child’s Park", "Obour – Golf City Mall", "Downtown"];const cache='nfd.staff.direct.v1';
 try{session=JSON.parse(localStorage.getItem(cache))}catch{}
 function message(s,bad=false){$('msg').textContent=s;$('msg').className=bad?'error':''}
 function ding(){
@@ -43,7 +49,6 @@ function ding(){
  [720,960].forEach((n,i)=>{const start=audio.currentTime+i*.18,osc=audio.createOscillator(),g=audio.createGain();osc.frequency.value=n;osc.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.16,start);g.gain.exponentialRampToValueAtTime(.001,start+.42);osc.start(start);osc.stop(start+.45)})
 }
 $('sound').onclick=async()=>{try{audio??=new(window.AudioContext||window.webkitAudioContext)();await audio.resume();enabled=!enabled;ding();$('sound').textContent=enabled?'كتم التنبيه':'تفعيل الصوت'}catch{message('الصوت غير متاح على الجهاز ده',true)}};
-$('copy').onclick=async()=>{if(!connected)return;try{await navigator.clipboard.writeText(session.room);$('copy').textContent='تم النسخ';setTimeout(()=>$('copy').textContent='نسخ الكود',1500)}catch{message('حدّد الكود وانسخه يدويًا')}};
 function draw(){
  const lists=[rows.filter(r=>r.status<4),rows.filter(r=>r.status===0),rows.filter(r=>r.status===3),rows.filter(r=>r.status>=4)];
  $('filters').innerHTML=['الحالية','الجديدة','جاهزة','السجل'].map((l,i)=>'<button data-tab="'+i+'" class="'+(i===tab?'sel':'')+'">'+l+' · '+lists[i].length+'</button>').join('');
@@ -58,22 +63,41 @@ function draw(){
 }
 $('filters').onclick=e=>{if(e.target.dataset.tab!=null){tab=+e.target.dataset.tab;draw()}};
 $('grid').onclick=e=>{let {id,s}=e.target.dataset;if(!id||busy||!connected)return;if(s==='5'&&!confirm('تأكيد رفض الطلب؟'))return;load('change',{ticket:id,stage:+s})};
-function fresh(){session={room:uid().replaceAll('-','').slice(0,12).toUpperCase(),token:uid(),created:Date.now()};try{localStorage.setItem(cache,JSON.stringify(session))}catch{}connected=false;known.clear();rows=[];$('code').textContent='…';draw();load('start')}
-$('renew').onclick=()=>{if(!busy&&confirm('هتفتح جلسة بكود جديد ومش هتشوف الطلبات القديمة في الشاشة دي. تكمل؟'))fresh()};
+function logout(){
+ session=null;connected=false;known.clear();rows=[];tab=0;
+ try{localStorage.removeItem(cache)}catch{}
+ $('login').hidden=false;$('logout').hidden=true;$('locationName').textContent='';$('staff').value='';$('grid').innerHTML='';$('filters').innerHTML='';message('اختار الفرع وافتح الطلبات.')
+}
+$('logout').onclick=()=>{if(!busy)logout()};
+$('login').onsubmit=async e=>{
+ e.preventDefault();if(busy)return;
+ const token=$('staff').value.trim().toLowerCase();
+ if(!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(token))return message('راجع مفتاح الفرع من مدير النظام.',true);
+ session={branch:$('location').value,token}; await load('board');
+}
 async function load(action,fields={}){
- if(busy)return;busy=true;$('grid').inert=true;
+ if(!session||busy)return;
+ busy=true;$('grid').inert=true;$('login').inert=true;$('logout').disabled=true;
  try{
- const data=await rpc({...session,created:undefined,action,...fields});
+ const data=await rpc({...session,action,...fields});
+ if(data.some(r=>r.branch!==session.branch))throw Error('staff_only');
+ if(!connected){
+  try{localStorage.setItem(cache,JSON.stringify(session))}catch{}
+  $('login').hidden=true;$('staff').value='';$('logout').hidden=false;
+  $('locationName').textContent=locations[Number(session.branch)-1]
+ }
  const changed=JSON.stringify(data)!==JSON.stringify(rows)||!connected;
  connected=true;
  if(data.some(o=>!o.status&&!known.has(o.id))){tab=0;ding()}
  rows=data;known=new Set(data.map(o=>o.id));
- $('code').textContent=session.room.match(/.{4}/g).join(' ');
  message('● متصل · آخر تحديث '+new Date().toLocaleTimeString('ar-EG'));if(changed)draw()
- }catch(e){connected=false;message(e.message==='invalid_room'?'انتهت الجلسة. اضغط جلسة جديدة.':e.message==='stale_ticket'?'حالة الطلب اتغيرت. جارٍ التحديث…':'تعذّر الاتصال أو تأكيد التغيير. هنحاول تاني تلقائيًا.',true)}
- finally{busy=false;$('grid').inert=false}
+ }catch(e){
+ connected=false;
+ if(e.message==='staff_only'||e.message==='invalid_branch'){logout();message('المفتاح مش مطابق للفرع المختار.',true)}
+ else{if(!$('login').hidden)message(e.message==='stale_ticket'?'حالة الطلب اتغيرت. جارٍ التحديث…':'الاتصال متوقف. هنحاول تاني تلقائيًا.',true);else{session=null;message('تعذّر الاتصال. راجع الإنترنت وحاول تاني.',true)}}
+ }finally{busy=false;$('grid').inert=false;$('login').inert=false;$('logout').disabled=false}
 }
-if(!session||Date.now()-session.created>86400000)fresh();else load('start');
-setInterval(()=>{if(!document.hidden&&Date.now()-session.created<86400000)load(connected?'board':'start');else if(Date.now()-session.created>=86400000)message('انتهت الجلسة. اضغط جلسة جديدة.',true)},4000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)load('board')});
+if(session){$('login').hidden=true;$('logout').hidden=false;load('board')}
+setInterval(()=>{if(!document.hidden&&session)load('board')},4000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session)load('board')});
 </script></html>
