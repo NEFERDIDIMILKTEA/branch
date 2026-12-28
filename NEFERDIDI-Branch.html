@@ -1,103 +1,172 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEFERDIDI · Pick Up Desk</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEFERDIDI · طلبات الفرع</title>
 <style>
-*{box-sizing:border-box}body{background:#fff7ed;color:#331e18;margin:0;font:16px/1.65 Tahoma,Arial,sans-serif}main,header>div{width:min(1100px,92%);margin:auto}
-header{background:#2d1c17;color:white;padding:16px 0;border-top:5px solid #f47721}header b{font:bold 22px Arial;letter-spacing:1.5px;color:#ffad62}
-.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-h1{font-size:clamp(24px,4vw,35px);margin:0}h2{margin:0}p{margin:6px 0}
-section,article{background:white;border:1px solid #f4dfcc;border-radius:22px;padding:20px;margin:24px 0}
-button{cursor:pointer;border:0;border-radius:13px;font:inherit;font-weight:bold;padding:10px 16px;background:#ff882d;color:#321d12}
-button:disabled{opacity:.6}button.alt{background:#ffeee0}button.sel{background:#341e18;color:white}
-small,#msg{color:#80563c}#msg{font-weight:bold}#msg.error{color:#b61422}#code{font:800 clamp(19px,5vw,30px) monospace;letter-spacing:2px;color:#9b3600;user-select:all}
-#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:15px;margin:18px 0}
-article{margin:0;display:flex;flex-direction:column;gap:9px;border-top:5px solid #ffa750}article footer{margin-top:auto}
-.tag{font-size:14px;padding:4px 12px;background:#ffe8cc;border-radius:25px;font-weight:bold}article.s3{border-color:#19916b}.s3 .tag{background:#c8fae2}.s4,.s5{border-color:#cfbbab}
-.item{border-block:1px solid #fae8d9;padding:10px 0;font-size:15px}nav{justify-content:start}nav button{font-size:14px;background:white}
-.empty{text-align:center;padding:46px 10px;background:#ffecd8;border-radius:18px}#tools{margin-top:12px}
-#login{display:grid;grid-template-columns:1fr 1.3fr auto;align-items:end;gap:12px;margin:20px 0}
-#login select,#login input{border:1px solid #e7cbb9;background:#fffbf6;font:inherit;padding:10px;border-radius:12px;width:100%;min-width:0}
-#login label{min-width:0;font-weight:bold}#login[hidden],#logout[hidden]{display:none}
-@media(max-width:670px){#login{grid-template-columns:1fr}}
-</style>
-<header><div class="row"><b>NEFERDIDI</b><span><bdi id="locationName"></bdi> ·  استلام من الفرع · تجربة</span></div></header>
-<main><section><div class="row"><h1>طلبات الاستلام</h1><button id="sound">تفعيل الصوت</button></div>
-<p id="msg" role="status">فعّل شاشة الفرع مرة واحدة على الجهاز ده.</p>
-<form id="login"><label>الفرع<select id="location" required><option value="">اختار الفرع</option><option value="01">01 · City Stars</option><option value="02">02 · Maadi</option><option value="03">03 · The Egyptian Museum</option><option value="04">04 · Neferdidi Fuel Up</option><option value="05">05 · 10th of Ramadan</option><option value="06">06 · Ismailia 3</option><option value="07">07 · Park Mall</option><option value="08">08 · Nasr City – 8th District</option><option value="09">09 · Citadel</option><option value="10">10 · 7th District</option><option value="11">11 · Child’s Park</option><option value="12">12 · Obour – Golf City Mall</option><option value="13">13 · Downtown</option></select></label>
-<label>مفتاح الموظف الخاص بالفرع<input type="password" id="staff" required autocomplete="off" dir="ltr" placeholder="staff_key"></label>
-<button type="submit">فتح الطلبات</button></form>
-<button id="logout" class="alt" hidden>تسجيل الخروج وتغيير الفرع</button>
-<small>الطلبات للتجربة فقط. سيب الشاشة مفتوحة وفعّل الصوت. مفتاح الفرع خاص بالموظفين على الجهاز ده فقط.</small>
-</section>
-<nav id="filters"></nav><div id="grid"></div></main>
+*{box-sizing:border-box}body{margin:0;color:#30221e;background:#faf7f2;font:15px/1.65 Tahoma,Arial,sans-serif;--accent:#fc8125;--muted:#795f54;--line:#ecdfd3}
+header,main{padding:0 clamp(12px,3vw,48px)}header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:76px;background:#271c19;color:white;flex-wrap:wrap;border-top:5px solid var(--accent)}
+header strong{font:1000 21px Arial;letter-spacing:1px;color:#ffac69}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,36px)}h2{font-size:21px}h3{font-size:16px}
+main{max-width:1700px;margin:20px auto 70px}
+button,select,input,textarea{font:inherit;border-radius:12px;padding:10px 14px;color:inherit;max-width:100%;min-width:0}
+select,input,textarea{background:white;border:1px solid #d6c6b8;width:100%}
+label{display:grid;gap:5px;min-width:0}
+button{background:#ff882f;color:#2c160e;font-weight:700;border:none;cursor:pointer;transition:.15s}button:hover{filter:brightness(.94)}button:disabled{opacity:.55;cursor:wait}
+.alt,nav button{background:#ffedda;color:#74330d}.outline{background:#fff;border:1px solid var(--line);color:#43251f}.danger{background:#fff1ee;color:#a02817}
+nav button.active,.dark{background:#33231d;color:#fff}
+nav,.row,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row{justify-content:space-between}.actions>*{flex:1 1 auto}.actions>label{min-width:130px}
+nav{margin:18px 0}nav button{padding:10px 17px}
+.box,.ticket,.stat,#auth{background:white;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 16px #4c2c1005;min-width:0;margin:12px 0}
+#auth{max-width:460px;margin:8vh auto;padding:26px;display:grid;gap:16px;border-top:5px solid var(--accent)}
+small,.hint{color:var(--muted);font-size:13px}
+#status{font-weight:bold;color:#80502b;font-size:14px;margin:12px 0}#status.bad{color:#a31b14;padding:10px;background:#ffe4d8;border-radius:12px}
+.pill{background:#fff1da;color:#804319;font-size:13px;border-radius:20px;padding:4px 10px;font-weight:bold;display:inline-block}
+.pill.good{color:#096444;background:#d9f7e8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.grid>*{margin:0}.stat b{display:block;font-size:26px;line-height:1.5}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}th,td{text-align:start;padding:11px;border-bottom:1px solid var(--line)}th{color:#735345;background:#fffbf4}
+.scroll{overflow:auto}.line{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.line:last-child{border-bottom:none}
+.note{padding:10px;background:#fff5df;border-radius:12px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{padding:26px 10px;text-align:center;color:var(--muted)}
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lane{background:#f1eae1;border-radius:22px;padding:11px;min-width:0;border-top:4px solid var(--lane)}
+.lane>div:first-child{padding:3px 5px}.lane .ticket{padding:13px;margin-bottom:0;overflow-wrap:anywhere}
+.ticket h2{font:900 32px Arial}.ticket button{padding:8px 11px}.ticket .actions{margin-top:9px}.ticket select{padding:6px}
+.fresh{animation:arrival .65s ease-out both;outline:2px solid #f67c2b}
+@keyframes arrival{from{opacity:.22;transform:translateY(-12px)}}
+@media(max-width:1080px){.rail{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.rail{grid-template-columns:1fr}header{padding-block:12px}header strong{font-size:18px}nav{gap:6px}nav button{padding:8px 10px;font-size:13px}.box{padding:13px}.grid{grid-template-columns:1fr}}
+[hidden]{display:none!important}#paper{display:none}
+@media print{body>*:not(#paper){display:none!important}#paper{display:block;width:72mm;color:black;white-space:normal;margin:auto;font-size:13px}body{background:white}#paper button{display:none}@page{margin:3mm}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+</style></head>
+<body>
+<header><div><strong>NEFERDIDI</strong>　<span>طلبات الفرع</span></div><div class="row"><span id="spot"></span><button id="sound" hidden>تفعيل الصوت</button><button class="alt" id="exit" hidden>خروج</button></div></header>
+<main><div id="status" role="status"></div>
+<form id="auth"><small>NEFERDIDI　/　PICK UP</small><h1>طلبات الفرع</h1>
+<label id="choose">الفرع<select id="shop"><option value="">اختار الفرع</option></select></label>
+<label>مفتاح الموظف<input id="pass" type="password" required autocomplete="off" dir="ltr" placeholder="staff_key"></label>
+<button id="enter">دخول</button><small>نسخة تجريبية · استخدم بيانات تجريبية فقط</small></form>
+<div id="app" hidden></div></main><div id="paper"></div>
+
 <script>
-const endpoint='https://zjntojrlamerobbcfpoa.supabase.co/rest/v1/rpc/nfd_direct_pickup', pub='sb_publishable_lMtY9xDEiXcSflLhiXUWog_r2KyMkSH';
+const endpoint='https://zjntojrlamerobbcfpoa.supabase.co/rest/v1/rpc/nfd_ops', pub='sb_publishable_lMtY9xDEiXcSflLhiXUWog_r2KyMkSH';
 function uid(){let b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;return Array.from(b,(x,i)=>([4,6,8,10].includes(i)?'-':'')+x.toString(16).padStart(2,'0')).join('')}
-async function rpc(args){
- const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),12000);
- try{let r=await fetch(endpoint,{method:'POST',headers:{apikey:pub,'Content-Type':'application/json'},body:JSON.stringify(args),signal:ac.signal});
- let v=await r.json();if(!r.ok||!Array.isArray(v))throw Error(v.message||'connection');return v}finally{clearTimeout(timer)}
+async function request(op,token,br='',arg={}){
+ const c=new AbortController(),timeout=setTimeout(()=>c.abort(),14000);
+ try{
+ const r=await fetch(endpoint,{method:'POST',headers:{apikey:pub,'Content-Type':'application/json'},body:JSON.stringify({op,token,br,arg}),signal:c.signal});
+ const data=await r.json();if(!r.ok)throw Error(data.message||'offline');return data
+ }finally{clearTimeout(timeout)}
 }
 
-const menu=[{"name": "Pomegranate Lemon Tea", "prices": [{"size": "L", "price": 140}]}, {"name": "Pomegranate Slush", "prices": [{"size": "M", "price": 160}]}, {"name": "Mango Coconut Fresh", "prices": [{"size": "L", "price": 170}]}, {"name": "Cream Taro Coconut Milk", "prices": [{"size": "M", "price": 160}]}, {"name": "Mango Coconut", "prices": [{"size": "L", "price": 170}]}, {"name": "Mixed Grapefruit", "prices": [{"size": "L", "price": 170}]}, {"name": "Mango Passion Fruit", "prices": [{"size": "L", "price": 140}]}, {"name": "Strawberry Fruit Tea", "prices": [{"size": "L", "price": 150}]}, {"name": "Strawberry Milk Shake", "prices": [{"size": "L", "price": 150}]}, {"name": "Lemon Green Tea", "prices": [{"size": "L", "price": 120}]}, {"name": "Cream Lemon Slush", "prices": [{"size": "M", "price": 160}]}, {"name": "Cantaloupe Slush", "prices": [{"size": "M", "price": 160}]}, {"name": "Cream Strawberry Slush", "prices": [{"size": "M", "price": 160}]}, {"name": "Coffee Slush", "prices": [{"size": "M", "price": 160}]}, {"name": "Pistachio Spanish Latte", "prices": [{"size": "L", "price": 170}]}, {"name": "Mango Pistachio", "prices": [{"size": "L", "price": 170}]}, {"name": "Pistachio Peach Milk Tea", "prices": [{"size": "L", "price": 160}]}, {"name": "Pistachio Jasmine Milk Tea", "prices": [{"size": "L", "price": 160}]}, {"name": "Pistachio Peach Tea", "prices": [{"size": "L", "price": 130}]}, {"name": "Pistachio Jasmine Tea", "prices": [{"size": "L", "price": 130}]}, {"name": "Strawberry Pistachio", "prices": [{"size": "L", "price": 170}, {"size": "M", "price": 150}]}, {"name": "Coffee Pistachio", "prices": [{"size": "M", "price": 120}]}, {"name": "Cocoa Pistachio", "prices": [{"size": "M", "price": 160}]}, {"name": "Spanish Latte", "prices": [{"size": "L", "price": 150}, {"size": "M", "price": 120}]}, {"name": "Creamy Coffee", "prices": [{"size": "M", "price": 120}]}, {"name": "Creamy Cocoa", "prices": [{"size": "M", "price": 160}]}, {"name": "Brown Sugar Milk Tea", "prices": [{"size": "L", "price": 140}, {"size": "M", "price": 120}]}, {"name": "Brown Sugar Pudding Milk Tea", "prices": [{"size": "L", "price": 160}, {"size": "M", "price": 140}]}, {"name": "Cream Peach Tea", "prices": [{"size": "L", "price": 130}]}, {"name": "Cream Jasmine Tea", "prices": [{"size": "L", "price": 130}]}, {"name": "Peach Milk Tea", "prices": [{"size": "L", "price": 140}]}, {"name": "Jasmine Milk Tea", "prices": [{"size": "L", "price": 140}]}, {"name": "Spanish Latte", "prices": [{"size": "M", "price": 150}]}, {"name": "Spanish Latte Cream", "prices": [{"size": "M", "price": 170}]}, {"name": "Spanish Latte Pistachio", "prices": [{"size": "M", "price": 180}]}, {"name": "Coffee Cream", "prices": [{"size": "M", "price": 160}]}, {"name": "Coffee Pistachio", "prices": [{"size": "M", "price": 170}]}, {"name": "Brown Sugar Milk Tea", "prices": [{"size": "M", "price": 150}]}, {"name": "Brown Sugar Pudding Milk Tea", "prices": [{"size": "M", "price": 170}]}, {"name": "Peach Milk Tea", "prices": [{"size": "M", "price": 140}]}, {"name": "Jasmine Milk Tea", "prices": [{"size": "M", "price": 140}]}, {"name": "Cocoa Cream", "prices": [{"size": "M", "price": 170}]}, {"name": "Cocoa Pistachio", "prices": [{"size": "M", "price": 180}]}, {"name": "Cream Taro Coconut Milk", "prices": [{"size": "M", "price": 170}]}, {"name": "Pistachio Peach Milk Tea", "prices": [{"size": "M", "price": 170}]}, {"name": "Pistachio Jasmine Milk Tea", "prices": [{"size": "M", "price": 170}]}, {"name": "Cream Peach Milk Tea", "prices": [{"size": "M", "price": 160}]}, {"name": "Cream Jasmine Milk Tea", "prices": [{"size": "M", "price": 160}]}, {"name": "Cream Strawberry Ceylon Tea", "prices": [{"size": "M", "price": 160}]}, {"name": "Taro Pistachio", "prices": [{"size": "M", "price": 180}]}, {"name": "Hot Mandarin Ceylon Tea", "prices": [{"size": "M", "price": 120}]}, {"name": "Orange Black Tea", "prices": [{"size": "L", "price": 120}]}, {"name": "Lemon Black Tea", "prices": [{"size": "L", "price": 100}]}, {"name": "Super Duo Ice Cream", "prices": [{"size": "Cup", "price": 130}]}, {"name": "Chocolate Ice Cream", "prices": [{"size": "Cup", "price": 130}]}, {"name": "Milk Ice Cream", "prices": [{"size": "Cup", "price": 120}]}, {"name": "Jelly Boba", "prices": [{"size": "", "price": 20}]}, {"name": "Popping Boba", "prices": [{"size": "", "price": 20}]}, {"name": "Coconut Boba", "prices": [{"size": "", "price": 20}]}, {"name": "Sago", "prices": [{"size": "", "price": 20}]}, {"name": "Pistachio Foam", "prices": [{"size": "", "price": 20}]}, {"name": "Cream Foam", "prices": [{"size": "", "price": 20}]}, {"name": "Pudding", "prices": [{"size": "", "price": 20}]}, {"name": "Boba", "prices": [{"size": "", "price": 20}]}];
-const $=id=>document.getElementById(id),states=['جديد','تم القبول','قيد التحضير','جاهز للاستلام','تم الاستلام','مرفوض'],actions=['قبول الطلب','بدء التحضير','جاهز للاستلام','تأكيد الاستلام'];
-let session,rows=[],tab=0,connected=false,known=new Set(),audio,enabled=false,busy=false;
-const locations=["City Stars", "Maadi", "The Egyptian Museum", "Neferdidi Fuel Up", "10th of Ramadan", "Ismailia 3", "Park Mall", "Nasr City – 8th District", "Citadel", "7th District", "Child’s Park", "Obour – Golf City Mall", "Downtown"];const cache='nfd.staff.direct.v1';
-try{session=JSON.parse(localStorage.getItem(cache))}catch{}
-function message(s,bad=false){$('msg').textContent=s;$('msg').className=bad?'error':''}
-function ding(){
- if(!enabled)return;
- [720,960].forEach((n,i)=>{const start=audio.currentTime+i*.18,osc=audio.createOscillator(),g=audio.createGain();osc.frequency.value=n;osc.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.16,start);g.gain.exponentialRampToValueAtTime(.001,start+.42);osc.start(start);osc.stop(start+.45)})
+const who='branch',names=["City Stars", "Maadi", "The Egyptian Museum", "Neferdidi Fuel Up", "10th of Ramadan", "Ismailia 3", "Park Mall", "Nasr City – 8th District", "Citadel", "7th District", "Child’s Park", "Obour – Golf City Mall", "Downtown"],base=[{"name": "Pomegranate Lemon Tea", "prices": [{"size": "L", "price": 140}], "cat": "seasonal", "id": 0, "img": "new-pom-lemon.webp"}, {"name": "Pomegranate Slush", "prices": [{"size": "M", "price": 160}], "cat": "seasonal", "id": 1, "img": "new-pom-slush.webp"}, {"name": "Mango Coconut Fresh", "prices": [{"size": "L", "price": 170}], "cat": "seasonal", "id": 2, "img": "new-mango-coconut-fresh.webp"}, {"name": "Cream Taro Coconut Milk", "prices": [{"size": "M", "price": 160}], "cat": "seasonal", "id": 3, "img": "new-taro-cold.webp"}, {"name": "Mango Coconut", "prices": [{"size": "L", "price": 170}], "cat": "fruit", "id": 4, "img": "drink-24.webp"}, {"name": "Mixed Grapefruit", "prices": [{"size": "L", "price": 170}], "cat": "fruit", "id": 5, "img": "drink-04.webp"}, {"name": "Mango Passion Fruit", "prices": [{"size": "L", "price": 140}], "cat": "fruit", "id": 6, "img": "drink-46.webp"}, {"name": "Strawberry Fruit Tea", "prices": [{"size": "L", "price": 150}], "cat": "fruit", "id": 7, "img": "drink-01.webp"}, {"name": "Strawberry Milk Shake", "prices": [{"size": "L", "price": 150}], "cat": "fruit", "id": 8, "img": "drink-02.webp"}, {"name": "Lemon Green Tea", "prices": [{"size": "L", "price": 120}], "cat": "fruit", "id": 9, "img": "drink-23.webp"}, {"name": "Cream Lemon Slush", "prices": [{"size": "M", "price": 160}], "cat": "fruit", "id": 10, "img": "drink-40.webp"}, {"name": "Cantaloupe Slush", "prices": [{"size": "M", "price": 160}], "cat": "fruit", "id": 11, "img": "drink-15.webp"}, {"name": "Cream Strawberry Slush", "prices": [{"size": "M", "price": 160}], "cat": "fruit", "id": 12, "img": "drink-25.webp"}, {"name": "Coffee Slush", "prices": [{"size": "M", "price": 160}], "cat": "fruit", "id": 13, "img": "drink-17.webp"}, {"name": "Pistachio Spanish Latte", "prices": [{"size": "L", "price": 170}], "cat": "pistachio", "id": 14, "img": "drink-13.webp"}, {"name": "Mango Pistachio", "prices": [{"size": "L", "price": 170}], "cat": "pistachio", "id": 15, "img": "drink-14.webp"}, {"name": "Pistachio Peach Milk Tea", "prices": [{"size": "L", "price": 160}], "cat": "pistachio", "id": 16, "img": "new-pistachio-peach-milk-cold.webp"}, {"name": "Pistachio Jasmine Milk Tea", "prices": [{"size": "L", "price": 160}], "cat": "pistachio", "id": 17, "img": "new-pistachio-jasmine-milk-cold.webp"}, {"name": "Pistachio Peach Tea", "prices": [{"size": "L", "price": 130}], "cat": "pistachio", "id": 18, "img": "drink-44.webp"}, {"name": "Pistachio Jasmine Tea", "prices": [{"size": "L", "price": 130}], "cat": "pistachio", "id": 19, "img": "drink-36.webp"}, {"name": "Strawberry Pistachio", "prices": [{"size": "L", "price": 170}, {"size": "M", "price": 150}], "cat": "pistachio", "id": 20, "img": "drink-10.webp"}, {"name": "Coffee Pistachio", "prices": [{"size": "M", "price": 120}], "cat": "pistachio", "id": 21, "img": "drink-12.webp"}, {"name": "Cocoa Pistachio", "prices": [{"size": "M", "price": 160}], "cat": "pistachio", "id": 22, "img": "drink-11.webp"}, {"name": "Spanish Latte", "prices": [{"size": "L", "price": 150}, {"size": "M", "price": 120}], "cat": "tea", "id": 23, "img": "drink-34.webp"}, {"name": "Creamy Coffee", "prices": [{"size": "M", "price": 120}], "cat": "tea", "id": 24, "img": "drink-27.webp"}, {"name": "Creamy Cocoa", "prices": [{"size": "M", "price": 160}], "cat": "tea", "id": 25, "img": "new-creamy-cocoa.webp"}, {"name": "Brown Sugar Milk Tea", "prices": [{"size": "L", "price": 140}, {"size": "M", "price": 120}], "cat": "tea", "id": 26, "img": "drink-07.webp"}, {"name": "Brown Sugar Pudding Milk Tea", "prices": [{"size": "L", "price": 160}, {"size": "M", "price": 140}], "cat": "tea", "id": 27, "img": "drink-38.webp"}, {"name": "Cream Peach Tea", "prices": [{"size": "L", "price": 130}], "cat": "tea", "id": 28, "img": "drink-45.webp"}, {"name": "Cream Jasmine Tea", "prices": [{"size": "L", "price": 130}], "cat": "tea", "id": 29, "img": "drink-28.webp"}, {"name": "Peach Milk Tea", "prices": [{"size": "L", "price": 140}], "cat": "tea", "id": 30, "img": "drink-18.webp"}, {"name": "Jasmine Milk Tea", "prices": [{"size": "L", "price": 140}], "cat": "tea", "id": 31, "img": "drink-16.webp"}, {"name": "Spanish Latte", "prices": [{"size": "M", "price": 150}], "cat": "hot", "id": 32, "img": "new-hot-spanish.webp"}, {"name": "Spanish Latte Cream", "prices": [{"size": "M", "price": 170}], "cat": "hot", "id": 33, "img": "new-hot-spanish-cream.webp"}, {"name": "Spanish Latte Pistachio", "prices": [{"size": "M", "price": 180}], "cat": "hot", "id": 34, "img": "new-hot-spanish-pistachio.webp"}, {"name": "Coffee Cream", "prices": [{"size": "M", "price": 160}], "cat": "hot", "id": 35, "img": "new-hot-coffee-cream.webp"}, {"name": "Coffee Pistachio", "prices": [{"size": "M", "price": 170}], "cat": "hot", "id": 36, "img": "new-hot-coffee-pistachio.webp"}, {"name": "Brown Sugar Milk Tea", "prices": [{"size": "M", "price": 150}], "cat": "hot", "id": 37, "img": "new-hot-brown-sugar.webp"}, {"name": "Brown Sugar Pudding Milk Tea", "prices": [{"size": "M", "price": 170}], "cat": "hot", "id": 38, "img": "new-hot-brown-sugar-pudding.webp"}, {"name": "Peach Milk Tea", "prices": [{"size": "M", "price": 140}], "cat": "hot", "id": 39, "img": "new-hot-peach-milk.webp"}, {"name": "Jasmine Milk Tea", "prices": [{"size": "M", "price": 140}], "cat": "hot", "id": 40, "img": "new-hot-jasmine-milk.webp"}, {"name": "Cocoa Cream", "prices": [{"size": "M", "price": 170}], "cat": "hot", "id": 41, "img": "new-hot-cocoa-cream.webp"}, {"name": "Cocoa Pistachio", "prices": [{"size": "M", "price": 180}], "cat": "hot", "id": 42, "img": "new-hot-cocoa-pistachio.webp"}, {"name": "Cream Taro Coconut Milk", "prices": [{"size": "M", "price": 170}], "cat": "hot", "id": 43, "img": "new-hot-taro-coconut.webp"}, {"name": "Pistachio Peach Milk Tea", "prices": [{"size": "M", "price": 170}], "cat": "hot", "id": 44, "img": "new-hot-pistachio-peach-milk.webp"}, {"name": "Pistachio Jasmine Milk Tea", "prices": [{"size": "M", "price": 170}], "cat": "hot", "id": 45, "img": "new-hot-pistachio-jasmine-milk.webp"}, {"name": "Cream Peach Milk Tea", "prices": [{"size": "M", "price": 160}], "cat": "hot", "id": 46, "img": "new-hot-cream-peach-milk.webp"}, {"name": "Cream Jasmine Milk Tea", "prices": [{"size": "M", "price": 160}], "cat": "hot", "id": 47, "img": "new-hot-cream-jasmine-milk.webp"}, {"name": "Cream Strawberry Ceylon Tea", "prices": [{"size": "M", "price": 160}], "cat": "hot", "id": 48, "img": "new-hot-strawberry-ceylon.webp"}, {"name": "Taro Pistachio", "prices": [{"size": "M", "price": 180}], "cat": "hot", "id": 49, "img": "new-hot-taro-pistachio.webp"}, {"name": "Hot Mandarin Ceylon Tea", "prices": [{"size": "M", "price": 120}], "cat": "special", "id": 50, "img": "special-hot-mandarin-full.webp"}, {"name": "Orange Black Tea", "prices": [{"size": "L", "price": 120}], "cat": "special", "id": 51, "img": "special-lemon-black-tea-full.webp"}, {"name": "Lemon Black Tea", "prices": [{"size": "L", "price": 100}], "cat": "special", "id": 52, "img": "special-orange-black-tea-full.webp"}, {"name": "Super Duo Ice Cream", "prices": [{"size": "Cup", "price": 130}], "cat": "icecream", "id": 53, "img": "new-ice-duo.webp"}, {"name": "Chocolate Ice Cream", "prices": [{"size": "Cup", "price": 130}], "cat": "icecream", "id": 54, "img": "new-ice-choc.webp"}, {"name": "Milk Ice Cream", "prices": [{"size": "Cup", "price": 120}], "cat": "icecream", "id": 55, "img": "new-ice-milk.webp"}, {"name": "Jelly Boba", "prices": [{"size": "", "price": 20}], "cat": "topping", "id": 56, "img": "drink-05.webp"}, {"name": "Popping Boba", "prices": [{"size": "", "price": 20}], "cat": "topping", "id": 57, "img": "new-topping-popping.webp"}, {"name": "Coconut Boba", "prices": [{"size": "", "price": 20}], "cat": "topping", "id": 58, "img": "new-topping-coconut.webp"}, {"name": "Sago", "prices": [{"size": "", "price": 20}], "cat": "topping", "id": 59, "img": "drink-19.webp"}, {"name": "Pistachio Foam", "prices": [{"size": "", "price": 20}], "cat": "topping", "id": 60, "img": "drink-30.webp"}, {"name": "Cream Foam", "prices": [{"size": "", "price": 20}], "cat": "topping", "id": 61, "img": "drink-29.webp"}, {"name": "Pudding", "prices": [{"size": "", "price": 20}], "cat": "topping", "id": 62, "img": "drink-47.webp"}, {"name": "Boba", "prices": [{"size": "", "price": 20}], "cat": "topping", "id": 63, "img": "drink-09.webp"}];
+const $=id=>document.getElementById(id),app=$('app'),txt=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[x]));
+const code=i=>String(i+1).padStart(2,'0'),nameOf=b=>names[Number(b)-1]||'كل الفروع';
+const options=names.map((n,i)=>'<option value="'+code(i)+'">'+code(i)+' · '+txt(n)+'</option>').join('');
+$('shop').innerHTML+=options;
+const fmt=(v,date=false)=>v?new Date(v).toLocaleString('ar-EG',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',...(date?{day:'numeric',month:'short'}:{})}):'—';
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Africa/Cairo'}).format(new Date());
+const orderStates=['جديد','مقبول','قيد التحضير','جاهز','تم الاستلام','مرفوض'];
+const btn=(text,act,k='',style='')=>'<button type="button" class="'+style+'" data-act="'+act+'" data-k="'+txt(k)+'">'+txt(text)+'</button>';
+const badge=(s,good=false)=>'<span class="pill '+(good?'good':'')+'">'+txt(s)+'</span>';
+const cache='nfd.ops.'+who;
+let key='',branch='',busy=false,sound=false,audio,interval,settings,menu=base,metadata=[],stamp='',tab=0;
+function message(s,bad=false){$('status').className=bad?'bad':'';$('status').textContent=s}
+function error(e){const msg=({denied:'المفتاح غير صحيح أو الصلاحية غير مناسبة.',invalid:'راجع البيانات المطلوبة.',stale:'اتغيرت حالة الطلب بالفعل. راجع الشاشة.',invalid_range:'المدة المطلوبة غير صحيحة.'})[e.message];message(msg||'تعذّر تحديث البيانات. راجع الإنترنت وحاول تاني.',true)}
+function bell(){
+ if(!sound||!audio)return;
+ [770,1080].forEach((n,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.18;o.frequency.value=n;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.42);o.start(t);o.stop(t+.46)})
 }
-$('sound').onclick=async()=>{try{audio??=new(window.AudioContext||window.webkitAudioContext)();await audio.resume();enabled=!enabled;ding();$('sound').textContent=enabled?'كتم التنبيه':'تفعيل الصوت'}catch{message('الصوت غير متاح على الجهاز ده',true)}};
-function draw(){
- const lists=[rows.filter(r=>r.status<4),rows.filter(r=>r.status===0),rows.filter(r=>r.status===3),rows.filter(r=>r.status>=4)];
- $('filters').innerHTML=['الحالية','الجديدة','جاهزة','السجل'].map((l,i)=>'<button data-tab="'+i+'" class="'+(i===tab?'sel':'')+'">'+l+' · '+lists[i].length+'</button>').join('');
- $('grid').innerHTML=lists[tab].map(r=>{
- const lines=r.rows.map(x=>{
- const p=menu[x.id],v=p.prices[x.size],extra=x.add.map(a=>menu[a].name);
- const info=[v.size,x.sugar!=null?'سكر '+Number(x.sugar)+'%':'',x.ice!=null?['تلج عادي','تلج قليل','بدون تلج'][x.ice]:'',...extra].filter(Boolean).join(' · ');
- return '<div class="item"><b dir="ltr">'+x.qty+' × '+p.name+'</b><br><small>'+info+'</small></div>'
- }).join('');
- return '<article class="s'+r.status+'"><div class="row"><b style="font-size:26px" dir="ltr">#'+Number(r.number)+'</b><span class="tag">'+states[r.status]+'</span></div><small>'+new Date(r.time).toLocaleString('ar-EG',{timeZone:'Africa/Cairo',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+'</small>'+lines+'<footer><div class="row"><strong>'+r.total+' جنيه</strong><small>الدفع عند الاستلام</small></div>'+(r.status<4?'<div class="row"><button data-id="'+r.id+'" data-s="'+(r.status+1)+'">'+actions[r.status]+'</button><button class="alt" data-id="'+r.id+'" data-s="5">رفض</button></div>':'')+'</footer></article>'
- }).join('')||'<div class="empty">'+(connected?'مفيش طلبات في القسم ده حاليًا':'في انتظار الاتصال')+'</div>'
-}
-$('filters').onclick=e=>{if(e.target.dataset.tab!=null){tab=+e.target.dataset.tab;draw()}};
-$('grid').onclick=e=>{let {id,s}=e.target.dataset;if(!id||busy||!connected)return;if(s==='5'&&!confirm('تأكيد رفض الطلب؟'))return;load('change',{ticket:id,stage:+s})};
-function logout(){
- session=null;connected=false;known.clear();rows=[];tab=0;
- try{localStorage.removeItem(cache)}catch{}
- $('login').hidden=false;$('logout').hidden=true;$('locationName').textContent='';$('staff').value='';$('grid').innerHTML='';$('filters').innerHTML='';message('اختار الفرع وافتح الطلبات.')
-}
-$('logout').onclick=()=>{if(!busy)logout()};
-$('login').onsubmit=async e=>{
- e.preventDefault();if(busy)return;
- const token=$('staff').value.trim().toLowerCase();
- if(!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(token))return message('راجع مفتاح الفرع من مدير النظام.',true);
- session={branch:$('location').value,token}; await load('board');
-}
-async function load(action,fields={}){
- if(!session||busy)return;
- busy=true;$('grid').inert=true;$('login').inert=true;$('logout').disabled=true;
+$('sound').onclick=async()=>{try{audio??=new(window.AudioContext||window.webkitAudioContext)();await audio.resume();sound=!sound;$('sound').textContent=sound?'كتم الصوت':'تفعيل الصوت';bell()}catch{message('الصوت غير متاح على هذا الجهاز',true)}};
+function call(op,arg={},b=branch){return request(op,key,b,arg)}
+async function catalog(){let r=await call('menu');menu=r.items;metadata=r.settings;settings=metadata.find(s=>s.code===branch)}
+function lockout(){try{sessionStorage.removeItem(cache);if(who!=='admin')localStorage.removeItem(cache);if(who==='branch')localStorage.removeItem('nfd.staff.direct.v1')}catch{}location.reload()}
+$('exit').onclick=lockout;
+async function enter(){
+ if(busy)return;busy=true;$('enter').disabled=true;message('جاري الاتصال…');
  try{
- const data=await rpc({...session,action,...fields});
- if(data.some(r=>r.branch!==session.branch))throw Error('staff_only');
- if(!connected){
-  try{localStorage.setItem(cache,JSON.stringify(session))}catch{}
-  $('login').hidden=true;$('staff').value='';$('logout').hidden=false;
-  $('locationName').textContent=locations[Number(session.branch)-1]
- }
- const changed=JSON.stringify(data)!==JSON.stringify(rows)||!connected;
- connected=true;
- if(data.some(o=>!o.status&&!known.has(o.id))){tab=0;ding()}
- rows=data;known=new Set(data.map(o=>o.id));
- message('● متصل · آخر تحديث '+new Date().toLocaleTimeString('ar-EG'));if(changed)draw()
- }catch(e){
- connected=false;
- if(e.message==='staff_only'||e.message==='invalid_branch'){logout();message('المفتاح مش مطابق للفرع المختار.',true)}
- else{if(!$('login').hidden)message(e.message==='stale_ticket'?'حالة الطلب اتغيرت. جارٍ التحديث…':'الاتصال متوقف. هنحاول تاني تلقائيًا.',true);else{session=null;message('تعذّر الاتصال. راجع الإنترنت وحاول تاني.',true)}}
- }finally{busy=false;$('grid').inert=false;$('login').inert=false;$('logout').disabled=false}
+ if(!/^[a-f\d]{8}(-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(key)||(!branch&&who!=='admin'))throw Error('denied');
+ await start();
+ if(who!=='admin')try{localStorage.setItem(cache,JSON.stringify({token:key,branch}))}catch{}
+ $('auth').hidden=true;$('exit').hidden=false;$('spot').textContent=branch?nameOf(branch):'الإدارة الرئيسية';app.hidden=false;
+ if(who!=='admin')$('sound').hidden=false;
+ }catch(e){error(e);$('auth').hidden=false;app.hidden=true;key='';clearInterval(interval)}
+ finally{busy=false;$('enter').disabled=false;$('pass').value=''}
 }
-if(session){$('login').hidden=true;$('logout').hidden=false;load('board')}
-setInterval(()=>{if(!document.hidden&&session)load('board')},4000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session)load('board')});
-</script></html>
+function launch(){
+ $('choose').hidden=who==='admin';$('shop').required=who!=='admin';
+ $('auth').onsubmit=e=>{e.preventDefault();key=$('pass').value.trim();branch=$('shop').value;enter()};
+ if(who!=='admin')try{let s=JSON.parse(localStorage.getItem(cache)||(who==='branch'&&localStorage.getItem('nfd.staff.direct.v1'))||'null');if(s){key=s.token;branch=s.branch;enter()}}catch{}
+}
+function stock(s){
+ return '<section class="box"><div class="row"><h2>'+txt(nameOf(s.code))+'</h2>'+badge(s.paused?'متوقف':'يستقبل طلبات',!s.paused)+'</div><div class="actions">'+btn(s.paused?'استئناف الطلبات':'إيقاف الطلبات','pause',s.code,s.paused?'':'danger')+'<label>مدة التجهيز الافتراضية<select id="eta">'+[5,10,15].map(n=>'<option value="'+n+'" '+(s.minutes===n?'selected':'')+'>'+n+' دقائق</option>').join('')+'</select></label>'+btn('حفظ المدة','eta',s.code,'dark')+'</div></section><div class="box"><h2>توافر الأصناف والإضافات</h2><input id="findStock" placeholder="ابحث باسم الصنف" type="search">'+menu.filter(p=>p.active).map(p=>'<div class="line row" data-name="'+txt(p.name.toLowerCase())+'"><span dir="auto">'+txt(p.name)+'</span>'+btn(s.unavailable.includes(p.id)?'غير متاح · إظهار':'متاح · إخفاء','hide',p.id,s.unavailable.includes(p.id)?'danger':'alt')+'</div>').join('')+'</div>'
+}
+app.addEventListener('input',e=>{if(e.target.id==='findStock')app.querySelectorAll('[data-name]').forEach(row=>row.hidden=!row.dataset.name.includes(e.target.value.toLowerCase().trim()))});
+async function changeStock(a,k){
+ let args=a==='pause'?{paused:!settings.paused}:a==='eta'?{minutes:+$('eta').value}:{item:+k,hide:!settings.unavailable.includes(+k)};
+ settings=await call('settings',args,settings.code);metadata[+settings.code-1]=settings;
+}
+function lines(o){return o.rows.map((r,i)=>{
+ let m=base[r.id],a=o.snapshot?.[i],v=m?.prices[r.size],extras=a?a.extras.map(p=>p.name):r.add.map(j=>base[j]?.name);
+ return {name:a?.name||m?.name||'—',size:a?.size||v?.size||'',qty:r.qty,extras:extras.join(' + '),sugar:r.sugar==null?'':r.sugar+'%',ice:r.ice==null?'':['عادي','قليل','بدون'][r.ice],unit:a?.unit??((v?.price||0)+r.add.reduce((s,j)=>s+(base[j]?.prices[0].price||0),0))}
+})}
+let rows=[],role='',known=new Set(),fresh=new Set(),etas={},lastSound=0;
+async function start(){
+ const result=await call('board');await catalog();apply(result);
+ interval=setInterval(tick,4000)
+}
+async function tick(){
+ if(busy||!key||document.hidden)return;
+ try{busy=true;apply(await call('board'))}catch(e){error(e);if(e.message==='denied')lockout()}finally{busy=false}
+}
+function apply(r){
+ const changed=JSON.stringify(r.orders)!==JSON.stringify(rows)||role!==r.role||JSON.stringify(settings)!==JSON.stringify(r.config);
+ settings=r.config;role=r.role;rows=r.orders;
+ fresh=new Set(rows.filter(o=>o.status===0&&!known.has(o.id)).map(o=>o.id));
+ if(fresh.size){bell();lastSound=Date.now();if(tab===1)tab=0}
+ known=new Set(rows.map(o=>o.id));message('● متصل · '+(settings.paused?'استقبال الطلبات متوقف':'يستقبل طلبات')+' · '+rows.filter(o=>o.status===0).length+' جديد · '+fmt(Date.now()));
+ if(changed&&tab!==2)draw()
+}
+function times(){for(const e of app.querySelectorAll('[data-time]')){
+ const s=Math.max(0,Math.floor((Date.now()-Number(e.dataset.time))/1000));e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>600)e.style.color='#c13517'
+}}
+setInterval(()=>{times();if(!app.hidden&&rows.some(o=>o.status===0)&&Date.now()-lastSound>=12000){bell();lastSound=Date.now()}},1000);
+function details(o){
+ return '<div class="row"><h2 dir="ltr">#'+o.number+'</h2>'+badge(orderStates[o.status],o.status===3)+'</div><small>'+fmt(o.time,true)+(o.status<4?' · مرّ <b dir="ltr" data-time="'+o.time+'"></b>':'')+'</small><h3>'+txt(o.name||'')+'</h3><bdi>'+txt(o.phone||'')+'</bdi>'+
+ (o.at?'<div class="note">حجز مسبق · '+fmt(o.at,true)+'</div>':'')+(o.due?'<div>متوقع · '+fmt(o.due,true)+'</div>':'')+
+ lines(o).map(l=>'<div class="line"><b dir="auto">'+l.qty+' × '+txt(l.name)+'</b> · '+txt(l.size)+'<br><small>'+txt([l.sugar?'سكر '+l.sugar:'',l.ice?'تلج '+l.ice:'',l.extras].filter(Boolean).join(' · '))+'</small><div>'+l.unit*l.qty+' ج.م</div></div>').join('')+(o.note?'<div class="note">'+txt(o.note)+'</div>':'')+
+ '<div class="row"><b>'+o.total+' جنيه</b><small>دفع عند الاستلام</small></div>'+(o.reason?'<p>'+txt(o.reason)+'</p>':'')+(o.rating?badge('★ '+o.rating):'')
+}
+function ticket(o){
+ return '<article class="ticket '+(fresh.has(o.id)?'fresh':'')+'">'+details(o)+
+ (o.status===0?'<label>مدة التحضير<select data-eta="'+o.id+'">'+[5,10,15].map(n=>'<option value="'+n+'" '+((etas[o.id]||settings.minutes)===n?'selected':'')+'>'+n+' دقائق</option>').join('')+'</select></label>':'')+
+ '<div class="actions">'+(o.status<4?btn(['قبول','بدء التحضير','جاهز','تأكيد الاستلام'][o.status],'next',o.id)+btn('رفض','reject',o.id,'danger'):'')+btn('طباعة','print',o.id,'outline')+'</div></article>'
+}
+function draw(){
+ const groups=[[0],[1,2],[3],[4,5]];
+ app.innerHTML='<div class="row"><h1>طلبات الاستلام</h1>'+badge(role==='operator'?'موظف طلبات':'مسؤول الفرع')+'</div><nav>'+['الطلبات','سجل ٢٤ ساعة',...(role==='operator'?[]:['إعدادات الفرع'])].map((l,i)=>btn(l,'tab',i,tab===i?'active':'')).join('')+'</nav>'+
+ (tab===2?stock(settings):tab===1?'<div class="grid">'+(rows.filter(o=>o.status>=4).map(ticket).join('')||'<div class="empty">السجل فارغ</div>')+'</div>':'<div class="rail">'+groups.map((g,i)=>{
+ let list=rows.filter(o=>g.includes(o.status));if(i!==3)list.sort((a,b)=>(a.due?Date.parse(a.due):a.time)-(b.due?Date.parse(b.due):b.time));
+ return '<div class="lane" style="--lane:'+['#ec5832','#ffad27','#28ab77','#9a857a'][i]+'"><div class="row"><h3>'+['جديد','التحضير','جاهز للاستلام','منتهي'][i]+'</h3>'+badge(list.length)+'</div>'+((i===3?list.slice(0,6):list).map(ticket).join('')||'<div class="empty">مفيش طلبات</div>')+'</div>'
+ }).join('')+'</div>');times()
+}
+app.onchange=e=>{if(e.target.dataset.eta)etas[e.target.dataset.eta]=+e.target.value};
+app.onclick=async e=>{
+ const {act:a,k}=e.target.dataset;if(!a||busy)return;
+ const o=rows.find(o=>o.id===k);busy=true;
+ try{
+ if(a==='tab'){if(+k===2)await catalog();tab=+k;draw()}
+ if(a==='print'){$('paper').innerHTML='<center><h2>NEFERDIDI</h2>'+txt(nameOf(branch))+' · إيصال طلب تجريبي</center>'+details(o);print();$('paper').innerHTML=''}
+ if(a==='next'||a==='reject'){
+ let reason=a==='reject'?prompt('اكتب سبب الرفض. العميل هيشوفه.')?.trim():'';
+ if(a==='reject'&&!reason)return;
+ apply(await call('change',{id:k,stage:a==='reject'?5:o.status+1,eta:etas[k]||settings.minutes,reason}))
+ }
+ if(['pause','hide','eta'].includes(a)){const q=$('findStock').value;await changeStock(a,k);draw();$('findStock').value=q;$('findStock').dispatchEvent(new Event('input',{bubbles:true}));message('تم حفظ إعدادات الفرع')}
+ }catch(e){error(e)}finally{busy=false}
+}
+
+launch()
+</script></body></html>
