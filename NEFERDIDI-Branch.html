@@ -58,7 +58,7 @@ function draw(){
  const info=[v.size,x.sugar!=null?'سكر '+Number(x.sugar)+'%':'',x.ice!=null?['تلج عادي','تلج قليل','بدون تلج'][x.ice]:'',...extra].filter(Boolean).join(' · ');
  return '<div class="item"><b dir="ltr">'+x.qty+' × '+p.name+'</b><br><small>'+info+'</small></div>'
  }).join('');
- return '<article class="s'+r.status+'"><div class="row"><b dir="ltr">#'+r.id.slice(0,8).toUpperCase()+'</b><span class="tag">'+states[r.status]+'</span></div><small>'+new Date(r.time).toLocaleString('ar-EG')+'</small>'+lines+'<footer><div class="row"><strong>'+r.total+' جنيه</strong><small>الدفع عند الاستلام</small></div>'+(r.status<4?'<div class="row"><button data-id="'+r.id+'" data-s="'+(r.status+1)+'">'+actions[r.status]+'</button><button class="alt" data-id="'+r.id+'" data-s="5">رفض</button></div>':'')+'</footer></article>'
+ return '<article class="s'+r.status+'"><div class="row"><b style="font-size:26px" dir="ltr">#'+Number(r.number)+'</b><span class="tag">'+states[r.status]+'</span></div><small>'+new Date(r.time).toLocaleString('ar-EG',{timeZone:'Africa/Cairo',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+'</small>'+lines+'<footer><div class="row"><strong>'+r.total+' جنيه</strong><small>الدفع عند الاستلام</small></div>'+(r.status<4?'<div class="row"><button data-id="'+r.id+'" data-s="'+(r.status+1)+'">'+actions[r.status]+'</button><button class="alt" data-id="'+r.id+'" data-s="5">رفض</button></div>':'')+'</footer></article>'
  }).join('')||'<div class="empty">'+(connected?'مفيش طلبات في القسم ده حاليًا':'في انتظار الاتصال')+'</div>'
 }
 $('filters').onclick=e=>{if(e.target.dataset.tab!=null){tab=+e.target.dataset.tab;draw()}};
